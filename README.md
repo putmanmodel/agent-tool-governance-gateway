@@ -1,5 +1,7 @@
 # CDE + Kingpin — Runtime Governance Demo
 
+> **SQLite maintenance.** Versions 0.1.0-rc.1 through 0.1.0-rc.5 are affected. Pause new installations and follow the [temporary guidance](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/main/SQLITE-ADVISORY.md) for existing integrations. The rc.6 corrective release is pending.
+
 For the limited standalone SDK, start at the **[Kingpin SDK landing page](kingpin/README.md)**
 for the current qualified contract, supported stores, prerelease installation
 guidance and limitations. The gateway demo below is a separate integration context.
