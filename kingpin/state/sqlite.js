@@ -4,7 +4,8 @@ import { canonical } from '../audit/events.js';
 import { validateEvent } from '../audit/events.js';
 import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
-import { readFileSync, openSync, closeSync } from 'node:fs';
+import { accessSync, constants, readFileSync, openSync, closeSync, realpathSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { check, validContext, validLease, validEpoch } from './interfaces.js';
 
 const schema = readFileSync(new URL('./schema.sql', import.meta.url), 'utf8');
@@ -39,12 +40,19 @@ export class SQLiteStateStore {
   constructor({ filename, create = false } = {}) {
     check(typeof filename === 'string' && filename.length > 0 && filename !== ':memory:', 'SQLite filename required');
     if (create) {
-      const fd = openSync(filename, 'wx', 0o600); closeSync(fd);
-    } else {
-      const fd = openSync(filename, 'r+'); closeSync(fd);
+      const fd = openSync(filename, 'wx', 0o600);
+      closeSync(fd);
     }
+    // Resolve with filesystem semantics before URL conversion can collapse `..` across a symlink.
+    const resolved = realpathSync.native(filename);
+    if (!create) {
+      // A raw open/close on an existing database can drop SQLite's process locks.
+      accessSync(resolved, constants.R_OK | constants.W_OK);
+    }
+    const uri = pathToFileURL(resolved);
+    uri.searchParams.set('mode', 'rw'); // Never re-create a missing database during open.
     try {
-      this.#db = new DatabaseSync(filename);
+      this.#db = new DatabaseSync(uri);
       this.#db.exec('PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA synchronous = FULL;');
       this.#db.exec('BEGIN IMMEDIATE');
       try {

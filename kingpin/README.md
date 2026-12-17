@@ -1,14 +1,26 @@
 # Kingpin limited standalone SDK
 
-> **SQLite maintenance.** Versions 0.1.0-rc.1 through 0.1.0-rc.5 are affected. Pause new installations and follow the [temporary guidance](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/main/SQLITE-ADVISORY.md) for existing integrations. The rc.6 corrective release is pending.
-
 This is the package landing page for the current limited standalone Kingpin prerelease,
 distributed through the public npm registry. Use the exact version for reproducible
 installation.
 
-## Installation status
+## Install the prerelease
 
-Wait for rc.6 before starting a new installation. Check the [temporary SQLite guidance](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/main/SQLITE-ADVISORY.md) for restrictions and release status.
+Install the exact prerelease version:
+
+```sh
+npm install --save-exact kingpin-runtime@0.1.0-rc.6
+```
+
+To follow the moving prerelease tag instead:
+
+```sh
+npm install kingpin-runtime@next
+```
+
+`next` can move to another prerelease; use the exact version for reproducibility.
+Unqualified `npm install kingpin-runtime` is not the recommended prerelease command;
+npm dist-tags may move independently of an exact prerelease version.
 
 Use Node.js **24.14.1 on macOS / Darwin arm64**, the qualified environment.
 In a fresh consumer directory after installation:
