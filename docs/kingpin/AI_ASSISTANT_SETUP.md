@@ -1,6 +1,6 @@
 # Set up Kingpin with an AI assistant
 
-> **SQLite maintenance.** Pause new installs of kingpin-runtime 0.1.0-rc.1 through rc.5, including npm’s default version and `next` tag. Follow the [temporary advisory](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/main/SQLITE-ADVISORY.md) for existing integrations. The corrective rc.6 release is pending.
+> **SQLite maintenance.** Use the corrected `kingpin-runtime` 0.1.0-rc.6 release. Versions 0.1.0-rc.1 through rc.5 remain affected. Follow the [SQLite advisory](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/main/SQLITE-ADVISORY.md) for affected integrations.
 
 Use any assistant that can read the SDK documentation. Terminal access is optional:
 an assistant without it can explain the steps while you run commands locally.
@@ -58,7 +58,7 @@ Use the exact version, not an unpinned or moving tag. If the exact registry vers
 is unavailable, stop with the missing prerequisite; do not build from a repository
 or silently substitute another package version.
 
-Check the temporary SQLite advisory before running any install command. While new installations are paused, stop at this step.
+Follow the exact rc.6 installation command on the [SDK landing page](../../kingpin/README.md#install-the-prerelease).
 
 Install into the fresh consumer directory. Copy SDK_EXAMPLE.mjs from the installed
 package and run it unchanged. It creates example.sqlite exclusively: on a repeat
@@ -111,9 +111,10 @@ CDE/model integration, or that my application is now protected by Kingpin.
 
 ## 3. Install and run the existing example
 
-Check the [temporary advisory](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/main/SQLITE-ADVISORY.md) for release status. Resume setup once the corrective release is publicly available and use the exact version listed on the SDK landing page. After installation:
+Install the corrected prerelease and run the example:
 
 ```sh
+npm install --save-exact --ignore-scripts --no-audit --no-fund kingpin-runtime@0.1.0-rc.6
 cp node_modules/kingpin-runtime/SDK_EXAMPLE.mjs ./SDK_EXAMPLE.mjs
 node SDK_EXAMPLE.mjs
 ```
