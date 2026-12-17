@@ -1,5 +1,7 @@
 # Draft prerelease notes — kingpin-runtime 0.1.0-rc.1
 
+> **Historical installation instructions.** This version is affected by SQLite lock loss. Pause new installations and follow the [temporary advisory](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/main/SQLITE-ADVISORY.md).
+
 **Draft only: not a published GitHub release or an announcement.** Registry
 availability and the `next` tag must be verified independently after an authorized
 publication. Proposed candidate/tag identity: `kingpin-sdk-v0.1.0-rc.1`.
